@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Ninh Bình 2N1Đ</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root{
+--primary:#6B8E23;
+--secondary:#FFD54F;
+}
+
+body{
+
+margin:0;
+
+font-family:'Montserrat', sans-serif;
+
+background:
+
+linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),
+
+url("https://i.pinimg.com/1200x/e0/12/65/e01265f9116c51d9f2a0bddc628f5510.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-attachment:fixed;
+
+}
+
+
+/* NAVBAR */
+
+.navbar{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:40px;
+
+background:var(--primary);
+
+padding:18px;
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+}
+
+
+.logo{
+
+font-size:26px;
+
+font-weight:600;
+
+background:linear-gradient(45deg,#ffffff,#B2D235);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+
+.menu{
+
+list-style:none;
+
+display:flex;
+
+gap:25px;
+
+}
+
+
+.menu li{
+
+position:relative;
+
+}
+
+
+.menu a{
+
+text-decoration:none;
+
+color:white;
+
+padding:10px;
+
+font-weight:500;
+
+}
+
+
+.menu a:hover{
+
+background:var(--secondary);
+
+border-radius:6px;
+
+}
+
+
+/* DROPDOWN */
+
+.submenu{
+
+display:none;
+
+position:absolute;
+
+background:var(--primary);
+
+list-style:none;
+
+padding:0;
+
+top:40px;
+
+border-radius:6px;
+
+}
+
+
+.submenu li a{
+
+display:block;
+
+padding:10px 18px;
+
+white-space:nowrap;
+
+color:white;
+
+}
+
+
+.dropdown:hover .submenu{
+
+display:block;
+
+}
+
+
+/* BANNER */
+
+.banner{
+
+height:320px;
+
+background:
+
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+
+url("https://i.pinimg.com/1200x/e0/12/65/e01265f9116c51d9f2a0bddc628f5510.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+color:white;
+
+text-align:center;
+
+}
+
+
+.banner h1{
+
+font-size:42px;
+
+}
+
+
+.banner p{
+
+font-size:18px;
+
+font-style:italic;
+
+}
+
+
+/* TITLE */
+
+.title{
+
+text-align:center;
+
+margin:35px;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+display:flex;
+
+width:80%;
+
+margin:auto;
+
+gap:30px;
+
+align-items:flex-start;
+
+margin-bottom:80px;
+
+}
+
+
+/* INTRO CARD */
+
+.intro{
+
+flex:2;
+
+background:white;
+
+padding:25px;
+
+border-radius:16px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+/* PRICE BOX */
+
+.price-box{
+
+flex:1;
+
+padding:25px;
+
+border-radius:16px;
+
+background:white;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+position:sticky;
+
+top:30px;
+
+}
+
+
+.price{
+
+color:#ff5a00;
+
+font-size:28px;
+
+font-weight:bold;
+
+}
+
+
+/* TIMELINE */
+
+.timeline{
+
+position:relative;
+
+width:75%;
+
+margin:auto;
+
+padding-left:50px;
+
+}
+
+
+.timeline::before{
+
+content:"";
+
+position:absolute;
+
+left:20px;
+
+width:4px;
+
+height:100%;
+
+background:var(--primary);
+
+}
+
+
+.timeline-item{
+
+position:relative;
+
+margin-bottom:50px;
+
+}
+
+
+.timeline-item::before{
+
+content:"";
+
+position:absolute;
+
+left:-30px;
+
+top:20px;
+
+width:18px;
+
+height:18px;
+
+background:var(--primary);
+
+border-radius:50%;
+
+transition:.3s;
+
+}
+
+
+.timeline-item:hover::before{
+
+background:#6EC6FF;
+
+box-shadow:0 0 10px #6EC6FF;
+
+transform:scale(1.3);
+
+}
+
+
+/* DAY CARD */
+
+.day-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:16px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+.day-card h3{
+
+color:var(--primary);
+
+}
+
+
+/* NOTE */
+.note{
+background:#F0FFF4;
+padding:20px;
+margin:40px auto;
+border-radius:14px;
+text-align:center;
+width:70%;
+}
+
+
+/* SLIDER INLINE (GIỮ NGAY TRONG CARD) */
+
+.day-slider{
+margin-top:18px;
+overflow:hidden;
+}
+
+.day-track{
+display:flex;
+gap:18px;
+width:max-content;
+animation:scrollDay 25s linear infinite;
+}
+
+.day-track img{
+width:240px;
+height:150px;
+object-fit:cover;
+border-radius:14px;
+box-shadow:0 6px 16px rgba(0,0,0,.2);
+transition:.4s;
+}
+
+.day-track img:hover{
+transform:scale(1.08);
+}
+
+@keyframes scrollDay{
+0%{transform:translateX(0);} 
+100%{transform:translateX(-50%);} 
+}
+
+/* FOOTER */
+footer {
+  background: #6B8E23;
+  color: #fff;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer h4 {
+  margin-bottom: 15px;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer i {
+  margin-right: 8px;
+  color:#B2D235;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-style: italic;
+  color: #cbd5f5;
+}
+
+.social p {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social p:hover {
+  color: #B2D235;
+  transform: translateX(5px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #B2D235;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #B2D235;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+<h1 class="logo">VietNamTravel</h1>
+
+<ul class="menu">
+<li><a href="index.html">Trang chủ</a></li>
+
+<li class="dropdown">
+<a href="#">Combo 3 ngày</a>
+<ul class="submenu">
+<li><a href="combo3-maichau.html">Mai Châu</a></li>
+<li><a href="combo3-mocchau.html">Mộc Châu</a></li>
+<li><a href="combo3-thiencam.html">Thiên Cầm</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">Combo 2 ngày</a>
+<ul class="submenu">
+<li><a href="combo2-tamdao.html">Tam Đảo</a></li>
+<li><a href="combo2-haiphong.html">Hải Phòng</a></li>
+<li><a href="combo2-ninhbinh.html">Ninh Bình</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">So sánh</a>
+<ul class="submenu">
+<li><a href="sosanh3n2d.html">So sánh 3N2D</a></li>
+<li><a href="sosanh2n1d.html">So sánh 2N1D</a></li>
+</ul>
+</li>
+
+<li><a href="members.html">Người sáng lập</a></li>
+<li><a href="about.html">Giới thiệu</a></li>
+
+</ul>
+</nav>
+
+
+
+<section class="banner">
+
+<h1>Ninh Bình 2N1Đ</h1>
+
+<p>Tràng An – Hang Múa – Tam Cốc – Bái Đính</p>
+
+</section>
+
+
+<div class="title">
+
+<h2>HÀ NỘI – TRÀNG AN – HANG MÚA – TAM CỐC – BÁI ĐÍNH</h2>
+
+<p>Thời gian: 2 ngày 1 đêm</p>
+
+</div>
+
+
+<div class="container">
+
+<div class="intro">
+
+<h3>Giới thiệu</h3>
+
+<p>
+
+Ninh Bình cách Hà Nội khoảng 100km, nổi bật với danh thắng Tràng An – Di sản thế giới,
+Hang Múa với góc nhìn toàn cảnh Tam Cốc và quần thể chùa Bái Đính linh thiêng.
+
+</p>
+
+<p>
+
+Chuyến đi phù hợp với: tham quan thiên nhiên, chụp ảnh check-in, khám phá văn hóa tâm linh
+và nghỉ dưỡng cuối tuần cùng gia đình hoặc bạn bè.
+
+</p>
+
+</div>
+
+
+<div class="price-box">
+
+<p>Bắt đầu từ</p>
+
+<h2 class="price">1.100.000 – 1.500.000</h2>
+
+<p>VNĐ/người</p>
+
+</div>
+
+</div>
+
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<div class="day-card">
+
+<h3>Ngày 1: Hà Nội – Tràng An – Hang Múa</h3>
+            <p><b>07:00 – 11:30:</b></p>
+<ul>
+	<li>Di chuyển từ Hà Nội đến Ninh Bình bằng xe khách/xe máy/ô tô.</li>
+<li>Hành trình đi qua các vùng đồng bằng, cảnh quan yên bình với cánh đồng và núi đá vôi dần hiện ra.</li>
+<li>Đến khu du lịch Tràng An, mua vé và chuẩn bị tham quan.</li>
+<li>Ngồi thuyền khám phá hệ thống hang động, sông nước uốn lượn giữa núi đá vôi, tận hưởng không gian thiên nhiên trong lành.</li>
+</ul>
+
+            <p><b>11:30 – 13:30:</b></p>
+<ul> 
+	<li> Ăn trưa tại nhà hàng địa phương với các món đặc sản như cơm cháy, dê núi.</li>
+<li>Nghỉ ngơi tại homestay hoặc khách sạn.</li>
+</ul>
+
+            <p><b>14:00 – 17:00:</b></p>
+ <ul>
+ 	<li>Tham quan Hang Múa.</li>
+<li>Leo khoảng 500 bậc đá lên đỉnh núi, trong quá trình leo có thể dừng nghỉ và chụp ảnh.</li>
+<li>Ngắm toàn cảnh Tam Cốc từ trên cao với núi non trùng điệp và dòng sông uốn lượn.</li>
+</ul>
+
+            <p><b>18:30 – 21:00:</b></p>
+ <ul> 
+ 	<li>Ăn tối tại homestay/nhà hàng địa phương.</li>
+<li>Nghỉ ngơi, thư giãn trong không gian yên tĩnh của vùng quê Ninh Bình.</li>
+</ul>
+<div class="day-slider">
+<div class="day-track">
+<img src="https://www.bambooairways.com/documents/20122/1165110/du-lich-ninh-binh-4.jpg/01e4a666-c1eb-04f6-0463-1346b0b2f3c3?t=1695023301332">
+<img src="https://www.bambooairways.com/documents/20122/1165110/du-lich-ninh-binh-8.jpg/9e285ae2-99e6-6a30-ccfe-04757c8103f3?t=1695023459308">
+<img src="https://www.bambooairways.com/documents/20122/1165110/du-lich-ninh-binh-7.jpg/802db023-3610-c8c0-176e-c1854dfaee86?t=1695023403470">
+<img src="https://i1-dulich.vnecdn.net/2022/05/25/C-m-nang-Ninh-Binh-12-5799-159-7481-6418-1653446961.jpg?w=0&h=0&q=100&dpr=1&fit=crop&s=KrwH6z8iT1szLOrrbmZR4A">
+<img src="https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/dac-san-ninh-binh/_jcr_content/root/maincontent/container/container_911134791/container_1490556511/container_2051784589/image-10-10.coreimg.85.1600.png/1763424837905/com-chay-ninh-binh-thu-hut-b-i-do-gion-rum-kho-cuong.png">
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="day-card">
+
+<h3>Ngày 2: Tam Cốc – Hà Nội</h3>
+            <p><b>07:00 – 10:00:</b></p>
+<ul>
+	<li>Ăn sáng tại nơi lưu trú.</li>
+<li>Tham quan Tam Cốc – Bích Động.</li>
+<li>Chèo thuyền trên sông Ngô Đồng, đi qua các hang động tự nhiên và cánh đồng lúa hai bên bờ.</li>
+<li>Chụp ảnh, tận hưởng không gian thiên nhiên thanh bình.</li>
+</ul>
+
+            <p><b>10:30 – 13:30:</b></p>
+ <ul>
+ 	<li>Mua đặc sản địa phương như cơm cháy, dê khô về làm quà.</li>
+<li>Trả phòng và di chuyển về Hà Nội, kết thúc hành trình.</li>
+</ul>
+
+
+<div class="day-slider">
+<div class="day-track">
+<img src="https://www.bambooairways.com/documents/20122/1165110/du-lich-ninh-binh-5.jpg/fa979345-d147-8383-a26d-24b34ac7ba78?t=1695023333234">
+<img src="https://www.bambooairways.com/documents/20122/1165110/du-lich-ninh-binh-6.jpg/0b0e299c-e3dd-a2c9-7eb7-54c4398115a4?t=1695023366210">
+<img src="https://media.vietravel.com/images/Content/hang-mua-8-1451.jpg">
+<img src="https://media.vietravel.com/images/Content/du-lich-tam-coc-bich-dong-2-1023.jpg">
+<img src="https://www.vietnamairlines.com/vn/vi/plan-book/travel/travel-guide/dac-san-ninh-binh/_jcr_content/root/maincontent/container/container_911134791/container_1490556511/container_2051784589/image-10-11.coreimg.85.1600.png/1763424587758/com-chay-duoc-dong-goi-gon-gang-dep-mat-co-the-mua-ve-lam-qua-cho-ban-be-nguoi-than-rat-tien-loi.png">
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="note">
+
+Lưu ý: Lịch trình có thể thay đổi tùy điều kiện thời tiết và giao thông.
+
+</div>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer>
+  <div class="footer">
+
+    <div class="footer-col">
+      <h3 class="footer-logo">VietnamTravel</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Tạ Quang Bửu, Hà Nội</p>
+      <p><i class="fas fa-phone"></i> 0983 860 836</p>
+      <p class="footer-note">Chúc bạn có chuyến đi tuyệt vời ✈️</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p><i class="fas fa-envelope"></i> vietnamtravel2008@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> chanchuoisvat05@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> thatcongchua0211@gmail.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kết nối</h4>
+      <div class="social">
+        <p><i class="fab fa-facebook"></i> Facebook</p>
+        <p><i class="fab fa-instagram"></i> Instagram</p>
+        <p><i class="fab fa-tiktok"></i> TikTok</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    
+  </div>
+</footer>
+</body>
+

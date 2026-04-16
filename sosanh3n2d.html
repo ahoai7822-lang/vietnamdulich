@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>So sánh gói 3 ngày</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root{
+--primary:#2C4A73;
+--secondary:#5B7DB1;
+}
+
+body{
+
+margin:0;
+
+font-family:'Montserrat', sans-serif;
+
+background:
+
+linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),
+
+url("https://seabirdhotel.vn/files/images/tin-tuc/hanh-trinh-3-ngay-2-dem-kham-pha-bien-thien-cam/bien-thien-cam-1.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-attachment:fixed;
+
+}
+
+
+/* NAVBAR */
+
+.navbar{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:40px;
+
+background:var(--primary);
+
+padding:18px;
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+}
+
+
+.logo{
+
+font-size:26px;
+
+font-weight:600;
+
+background:linear-gradient(45deg,#ffffff,#a8c6ff);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+
+.menu{
+
+list-style:none;
+
+display:flex;
+
+gap:25px;
+
+}
+
+
+.menu li{
+
+position:relative;
+
+}
+
+
+.menu a{
+
+text-decoration:none;
+
+color:white;
+
+padding:10px;
+
+font-weight:500;
+
+}
+
+
+.menu a:hover{
+
+background:var(--secondary);
+
+border-radius:6px;
+
+}
+
+
+/* DROPDOWN */
+
+.submenu{
+
+display:none;
+
+position:absolute;
+
+background:var(--primary);
+
+list-style:none;
+
+padding:0;
+
+top:40px;
+
+border-radius:6px;
+
+}
+
+
+.submenu li a{
+
+display:block;
+
+padding:10px 18px;
+
+white-space:nowrap;
+
+color:white;
+
+}
+
+
+.dropdown:hover .submenu{
+
+display:block;
+
+}
+
+
+/* TITLE */
+
+h1{
+
+text-align:center;
+
+margin:40px;
+
+font-size:34px;
+
+background:linear-gradient(45deg,#2C4A73,#5B7DB1);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+
+/* TABLE */
+
+table{
+
+width:85%;
+
+margin:auto;
+
+border-collapse:collapse;
+
+background:white;
+
+border-radius:16px;
+
+overflow:hidden;
+
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+
+th{
+
+background:var(--primary);
+
+color:white;
+
+padding:18px;
+
+font-size:17px;
+
+}
+
+
+td{
+
+padding:18px;
+
+border-bottom:1px solid #eee;
+
+font-size:16px;
+
+}
+
+
+tr:hover{
+
+background:#eef3ff;
+
+transition:.3s;
+
+}
+
+
+/* CONCLUSION */
+
+.conclusion{
+
+width:80%;
+
+margin:50px auto;
+
+background:white;
+
+padding:35px;
+
+border-radius:16px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+.conclusion h2{
+
+color:var(--primary);
+
+}
+
+
+.conclusion ul{
+
+line-height:2;
+
+font-size:16px;
+
+}
+
+
+/* FOOTER */
+
+footer{
+
+background:var(--primary);
+
+color:white;
+
+padding:40px;
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:60px;
+
+}
+
+
+.footer-right{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:6px;
+
+}
+
+/* FOOTER */
+footer {
+  background: #2C4A73;
+  color: #fff;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer h4 {
+  margin-bottom: 15px;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer i {
+  margin-right: 8px;
+  color: #38bdf8;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-style: italic;
+  color: #cbd5f5;
+}
+
+.social p {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social p:hover {
+  color: #38bdf8;
+  transform: translateX(5px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+<h1 class="logo">VietNamTravel</h1>
+
+<ul class="menu">
+<li><a href="index.html">Trang chủ</a></li>
+
+<li class="dropdown">
+<a href="#">Combo 3 ngày</a>
+<ul class="submenu">
+<li><a href="combo3-maichau.html">Mai Châu</a></li>
+<li><a href="combo3-mocchau.html">Mộc Châu</a></li>
+<li><a href="combo3-thiencam.html">Thiên Cầm</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">Combo 2 ngày</a>
+<ul class="submenu">
+<li><a href="combo2-tamdao.html">Tam Đảo</a></li>
+<li><a href="combo2-haiphong.html">Hải Phòng</a></li>
+<li><a href="combo2-ninhbinh.html">Ninh Bình</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">So sánh</a>
+<ul class="submenu">
+<li><a href="sosanh3n2d.html">So sánh 3N2D</a></li>
+<li><a href="sosanh2n1d.html">So sánh 2N1D</a></li>
+</ul>
+</li>
+
+<li><a href="members.html">Người sáng lập</a></li>
+<li><a href="about.html">Giới thiệu</a></li>
+
+</ul>
+</nav>
+
+
+<!-- TITLE -->
+
+<h1>SO SÁNH CÁC GÓI DU LỊCH 3N2Đ</h1>
+
+
+<!-- TABLE -->
+
+<table>
+
+<tr>
+
+<th>Địa điểm</th>
+
+<th>Đặc điểm nổi bật</th>
+
+<th>Chi phí</th>
+
+<th>Đánh giá</th>
+
+<th>Phù hợp</th>
+
+</tr>
+
+
+<tr>
+
+<td><b>Mai Châu</b></td>
+
+<td>Không gian yên bình, bản làng dân tộc, ruộng lúa</td>
+
+<td>~1.300.000 – 2.000.000</td>
+
+<td>Giá rẻ, trải nghiệm văn hóa, không khí trong lành</td>
+
+<td>Nghỉ dưỡng, sống chậm</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Mộc Châu</b></td>
+
+<td>Cao nguyên rộng lớn, đồi chè, thác, cầu kính</td>
+
+<td>~2.500.000 – 2.800.000</td>
+
+<td>Chi phí cao nhưng trải nghiệm đa dạng</td>
+
+<td>Khám phá, check-in</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Thiên Cầm</b></td>
+
+<td>Biển trong, yên tĩnh, ít đông</td>
+
+<td>~2.000.000 – 2.500.000</td>
+
+<td>Giá trung bình, nghỉ dưỡng biển tốt</td>
+
+<td>Thư giãn, nghỉ dưỡng</td>
+
+</tr>
+
+</table>
+
+
+<!-- CONCLUSION -->
+
+<div class="conclusion">
+
+<h2>KẾT LUẬN</h2>
+
+<p>Với thời gian <b>3 ngày 2 đêm</b>, mỗi điểm đến mang trải nghiệm riêng:</p>
+
+<ul>
+
+<li><b>Mai Châu:</b> Yên bình, văn hóa bản làng</li>
+
+<li><b>Mộc Châu:</b> Đa dạng, nhiều điểm check-in</li>
+
+<li><b>Thiên Cầm:</b> Biển đẹp, nghỉ dưỡng</li>
+
+</ul>
+
+<p>
+
+Đây là lựa chọn phù hợp cho học sinh – sinh viên muốn vừa khám phá vừa thư giãn với chi phí hợp lý.
+
+</p>
+
+</div>
+
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer>
+  <div class="footer">
+
+    <div class="footer-col">
+      <h3 class="footer-logo">VietnamTravel</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Tạ Quang Bửu, Hà Nội</p>
+      <p><i class="fas fa-phone"></i> 0983 860 836</p>
+      <p class="footer-note">Chúc bạn có chuyến đi tuyệt vời ✈️</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p><i class="fas fa-envelope"></i> vietnamtravel2008@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> chanchuoisvat05@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> thatcongchua0211@gmail.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kết nối</h4>
+      <div class="social">
+        <p><i class="fab fa-facebook"></i> Facebook</p>
+        <p><i class="fab fa-instagram"></i> Instagram</p>
+        <p><i class="fab fa-tiktok"></i> TikTok</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    
+  </div>
+</footer>
+</body>
+
+
+
+
+
+
+
+

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giới thiệu thành viên</title>
+
+
+<style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+body{
+margin:0;
+font-family:'Montserrat', sans-serif;
+background:#F0F3FA;
+font-weight:400;
+}
+
+/* NAVBAR */
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#2C4A73;
+padding:18px 40px;
+gap:40px;
+z-index:999;
+}
+
+body{
+    margin:0;
+    padding-top:120px; /* PHẢI = navbar */
+    font-family:'Montserrat', sans-serif;
+    background:#F0F3FA;
+    font-weight:400;
+ 
+}
+/* LOGO GRADIENT */
+.logo{
+font-size:28px;
+font-weight:bold;
+background:linear-gradient(45deg,#ffffff,#A7C7E7,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+padding:10px;
+}
+
+.menu a:hover{
+background:#5B7DB1;
+border-radius:5px;
+}
+
+/* DROPDOWN */
+.dropdown{
+position:relative;
+}
+
+.submenu{
+display:none;
+position:absolute;
+background:white;
+top:40px;
+list-style:none;
+padding:0;
+border-radius:8px;
+}
+
+.submenu li a{
+color:black;
+display:block;
+padding:10px 15px;
+}
+
+.dropdown:hover .submenu{
+display:block;
+}
+
+
+
+        /* TITLE */
+        h1 {
+            text-align: center;
+            margin: 30px;
+            font-family: 'Montserrat';
+background:linear-gradient(45deg,#2C4A73,#A7C7E7,#2C4A73);
+-webkit-background-clip:text; 
+-webkit-text-fill-color:transparent;}
+
+        /* MEMBER LIST */
+        .container {
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .member {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .member:last-child {
+            border-bottom: none;
+        }
+
+        .member img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+            object-fit: cover;
+        }
+
+        .info h3 {
+            margin: 0;
+            color: var(--blue-dark);
+        }
+
+        .info p {
+            margin: 3px 0;
+        }
+
+/* FOOTER */
+footer {
+  background: #2C4A73;
+  color: #fff;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer h4 {
+  margin-bottom: 15px;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer i {
+  margin-right: 8px;
+  color: #38bdf8;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-style: italic;
+  color: #cbd5f5;
+}
+
+.social p {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social p:hover {
+  color: #38bdf8;
+  transform: translateX(5px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<h1 class="logo">VietNamTravel</h1>
+
+<ul class="menu">
+<li><a href="index.html">Trang chủ</a></li>
+
+<li class="dropdown">
+<a href="#">Combo 3 ngày</a>
+<ul class="submenu">
+<li><a href="combo3-maichau.html">Mai Châu</a></li>
+<li><a href="combo3-mocchau.html">Mộc Châu</a></li>
+<li><a href="combo3-thiencam.html">Thiên Cầm</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">Combo 2 ngày</a>
+<ul class="submenu">
+<li><a href="combo2-tamdao.html">Tam Đảo</a></li>
+<li><a href="combo2-haiphong.html">Hải Phòng</a></li>
+<li><a href="combo2-ninhbinh.html">Ninh Bình</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">So sánh</a>
+<ul class="submenu">
+<li><a href="sosanh3n2d.html">So sánh 3N2D</a></li>
+<li><a href="sosanh2n1d.html">So sánh 2N1D</a></li>
+</ul>
+</li>
+
+<li><a href="members.html">Người sáng lập</a></li>
+<li><a href="about.html">Giới thiệu</a></li>
+
+</ul>
+</nav>
+
+
+<!-- TITLE -->
+<h1>NHIỆM VỤ THÀNH VIÊN</h1>
+<div class="container">
+    <div class="member">
+        <img src="https://i.ibb.co/RTtSrdns/5-AB36-F57-2872-4-E29-AC5-A-4158359-D21-FB.png">
+        <div class="info">
+            <h3>Nguyễn Bùi Hoài Anh (Nhóm trưởng)</h3>
+            <p>SĐT: 0358285800</p>
+            <p>Ngày sinh: 05/10/2008</p>
+            <p>Gmail: nguyenbuihoaianh@gmail.com</p>
+            <p><b>Nhiệm vụ:</b> Lập trình viên, Thiết kế,  Nội dung</p>
+        </div>
+    </div>
+
+    <div class="member">
+        <img src="https://i.ibb.co/1FT4jtV/000003.jpg">
+        <div class="info">
+            <h3>Đỗ Ngọc Diệp</h3>
+            <p>SĐT: 0916357736</p>
+            <p>Ngày sinh: 27/12/2008</p>
+            <p>Gmail: ngocdiepdo271208@gmail.com</p>
+            <p><b>Nhiệm vụ:</b> Lập trình viên, Thiết kế</p>
+        </div>
+    </div>
+
+    <div class="member">
+        <img src="https://i.ibb.co/tdC29gZ/Screenshot-2026-04-15-000509.png">
+        <div class="info">
+            <h3>Nguyễn Minh Đức</h3>
+            <p>SĐT: 0816796538</p>
+            <p>Ngày sinh: 17/11/2008</p>
+            <p>Gmail: ngminhduc171280@gmail.com</p>
+            <p><b>Nhiệm vụ:</b> Thuyết trình</p>
+        </div>
+    </div>
+
+    <div class="member">
+               <img src="https://i.ibb.co/GvJSp2Ty/DSC07158.jpg">
+        <div class="info">
+            <h3>Nguyễn Lê Hà Linh</h3>
+            <p>SĐT: 0329337531</p>
+            <p>Ngày sinh: 18/07/2008</p>
+            <p>Gmail: nglehalinh7a1@gmail.com</p>
+            <p><b>Nhiệm vụ:</b> Thuyết trình</p>
+        </div>
+    </div>
+
+    <div class="member">
+   <img src="https://i.ibb.co/mCP4fJp8/TUELAM-630.jpg">
+        <div class="info">
+            <h3>Hoàng Tuệ Lâm</h3>
+            <p>SĐT: 0345241008</p>
+            <p>Ngày sinh: 24/10/2008</p>
+            <p>Gmail: chikawameomeo@gmail.com</p>
+            <p><b>Nhiệm vụ:</b> Nội dung, Lập trình viên</p>
+        </div>
+    </div>
+
+    <div class="member">
+       <img src="https://i.ibb.co/JFRMVC4J/BD348-B9-D-92-D2-4-DA2-97-BE-8985-AD11-A98-E.jpg">
+        <div class="info">
+            <h3>Đào Thủy Tiên</h3>
+            <p>SĐT: 0978436519</p>
+            <p>Ngày sinh: 28/06/2008</p>
+            <p>Gmail: daothuytien28062008@gmail.com</p>
+            <p><b>Nhiệm vụ:</b> Nội dung, Lập trình viên</p>
+        </div>
+    </div>
+
+    <div class="member">
+        <img src="https://i.ibb.co/h1rRb4Lw/IMG-8545.jpg">
+        <div class="info">
+            <h3>Trần Bảo Uyên</h3>
+            <p>SĐT: 0967122833</p>
+            <p>Ngày sinh: 15/08/2008</p>
+            <p>Gmail: uyentranbao1588@gmail.com</p>
+            <p><b>Nhiệm vụ:</b> Lập trình viên, Thiết kế</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer>
+  <div class="footer">
+
+    <div class="footer-col">
+      <h3 class="footer-logo">VietnamTravel</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Tạ Quang Bửu, Hà Nội</p>
+      <p><i class="fas fa-phone"></i> 0983 860 836</p>
+      <p class="footer-note">Chúc bạn có chuyến đi tuyệt vời ✈️</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p><i class="fas fa-envelope"></i> vietnamtravel2008@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> chanchuoisvat05@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> thatcongchua0211@gmail.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kết nối</h4>
+      <div class="social">
+        <p><i class="fab fa-facebook"></i> Facebook</p>
+        <p><i class="fab fa-instagram"></i> Instagram</p>
+        <p><i class="fab fa-tiktok"></i> TikTok</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 VietnamTravel. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+

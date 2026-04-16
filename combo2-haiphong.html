@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Hải Phòng 2N1Đ</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root{
+--primary:#2C4A73;
+--secondary:#5B7DB1;
+}
+
+body{
+
+margin:0;
+
+font-family:'Montserrat', sans-serif;
+
+background:
+
+linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),
+
+url("https://cdn.tgdd.vn/Files/2021/07/05/1365815/kinh-nghiem-du-lich-hai-phong-tat-tan-tat-tu-a-z-202107051547061743.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-attachment:fixed;
+
+}
+
+
+/* NAVBAR */
+
+.navbar{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:40px;
+
+background:var(--primary);
+
+padding:18px;
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+}
+
+
+.logo{
+
+font-size:26px;
+
+font-weight:600;
+
+background:linear-gradient(45deg,#ffffff,#a8c6ff);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+
+.menu{
+
+list-style:none;
+
+display:flex;
+
+gap:25px;
+
+}
+
+
+.menu li{
+
+position:relative;
+
+}
+
+
+.menu a{
+
+text-decoration:none;
+
+color:white;
+
+padding:10px;
+
+font-weight:500;
+
+}
+
+
+.menu a:hover{
+
+background:var(--secondary);
+
+border-radius:6px;
+
+}
+
+
+/* DROPDOWN */
+
+.submenu{
+
+display:none;
+
+position:absolute;
+
+background:var(--primary);
+
+list-style:none;
+
+padding:0;
+
+top:40px;
+
+border-radius:6px;
+
+}
+
+
+.submenu li a{
+
+display:block;
+
+padding:10px 18px;
+
+white-space:nowrap;
+
+color:white;
+
+}
+
+
+.dropdown:hover .submenu{
+
+display:block;
+
+}
+
+
+/* BANNER */
+
+.banner{
+
+height:320px;
+
+background:
+
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+
+url("https://cdn.tgdd.vn/Files/2021/07/05/1365815/kinh-nghiem-du-lich-hai-phong-tat-tan-tat-tu-a-z-202107051547061743.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+color:white;
+
+text-align:center;
+
+}
+
+
+.banner h1{
+
+font-size:42px;
+
+}
+
+
+.banner p{
+
+font-size:18px;
+
+font-style:italic;
+
+}
+
+
+/* TITLE */
+
+.title{
+
+text-align:center;
+
+margin:35px;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+display:flex;
+
+width:80%;
+
+margin:auto;
+
+gap:30px;
+
+align-items:flex-start;
+
+margin-bottom:80px;
+
+}
+
+
+/* INTRO CARD */
+
+.intro{
+
+flex:2;
+
+background:white;
+
+padding:25px;
+
+border-radius:16px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+/* PRICE BOX */
+
+.price-box{
+
+flex:1;
+
+padding:25px;
+
+border-radius:16px;
+
+background:white;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+position:sticky;
+
+top:30px;
+
+}
+
+
+.price{
+
+color:#ff5a00;
+
+font-size:28px;
+
+font-weight:bold;
+
+}
+
+
+/* TIMELINE */
+
+.timeline{
+
+position:relative;
+
+width:75%;
+
+margin:auto;
+
+padding-left:50px;
+
+}
+
+
+.timeline::before{
+
+content:"";
+
+position:absolute;
+
+left:20px;
+
+width:4px;
+
+height:100%;
+
+background:var(--primary);
+
+}
+
+
+.timeline-item{
+
+position:relative;
+
+margin-bottom:50px;
+
+}
+
+
+.timeline-item::before{
+
+content:"";
+
+position:absolute;
+
+left:-30px;
+
+top:20px;
+
+width:18px;
+
+height:18px;
+
+background:var(--primary);
+
+border-radius:50%;
+
+transition:.3s;
+
+}
+
+
+.timeline-item:hover::before{
+
+background:#6EC6FF;
+
+box-shadow:0 0 10px #6EC6FF;
+
+transform:scale(1.3);
+
+}
+
+
+/* DAY CARD */
+
+.day-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:16px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+.day-card h3{
+
+color:var(--primary);
+
+}
+
+
+/* NOTE */
+
+.note{
+
+background:#eef3ff;
+
+padding:20px;
+
+margin:40px auto;
+
+border-radius:14px;
+
+text-align:center;
+
+width:70%;
+
+}
+
+/* SLIDER INLINE (GIỮ NGAY TRONG CARD) */
+
+.day-slider{
+margin-top:18px;
+overflow:hidden;
+}
+
+.day-track{
+display:flex;
+gap:18px;
+width:max-content;
+animation:scrollDay 25s linear infinite;
+}
+
+.day-track img{
+width:240px;
+height:150px;
+object-fit:cover;
+border-radius:14px;
+box-shadow:0 6px 16px rgba(0,0,0,.2);
+transition:.4s;
+}
+
+.day-track img:hover{
+transform:scale(1.08);
+}
+
+@keyframes scrollDay{
+0%{transform:translateX(0);} 
+100%{transform:translateX(-50%);} 
+}
+
+/* FOOTER */
+
+footer{
+
+background:#2C4A73;
+
+color:white;
+
+padding:40px 20px 20px;
+
+margin-top:50px;
+
+}
+
+
+.footer{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:30px;
+
+flex-wrap:wrap;
+
+max-width:1200px;
+
+margin:auto;
+
+}
+
+
+.footer-col{
+
+flex:1;
+
+min-width:220px;
+
+}
+
+
+.footer-logo{
+
+font-size:22px;
+
+margin-bottom:10px;
+
+}
+
+
+.footer h4{
+
+margin-bottom:15px;
+
+}
+
+
+.footer p{
+
+margin:8px 0;
+
+font-size:14px;
+
+}
+
+
+.footer i{
+
+margin-right:8px;
+
+color:#38bdf8;
+
+}
+
+
+.footer-note{
+
+margin-top:10px;
+
+font-style:italic;
+
+color:#cbd5f5;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+<h1 class="logo">VietNamTravel</h1>
+
+<ul class="menu">
+<li><a href="index.html">Trang chủ</a></li>
+
+<li class="dropdown">
+<a href="#">Combo 3 ngày</a>
+<ul class="submenu">
+<li><a href="combo3-maichau.html">Mai Châu</a></li>
+<li><a href="combo3-mocchau.html">Mộc Châu</a></li>
+<li><a href="combo3-thiencam.html">Thiên Cầm</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">Combo 2 ngày</a>
+<ul class="submenu">
+<li><a href="combo2-tamdao.html">Tam Đảo</a></li>
+<li><a href="combo2-haiphong.html">Hải Phòng</a></li>
+<li><a href="combo2-ninhbinh.html">Ninh Bình</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">So sánh</a>
+<ul class="submenu">
+<li><a href="sosanh3n2d.html">So sánh 3N2D</a></li>
+<li><a href="sosanh2n1d.html">So sánh 2N1D</a></li>
+</ul>
+</li>
+
+<li><a href="members.html">Người sáng lập</a></li>
+<li><a href="about.html">Giới thiệu</a></li>
+
+</ul>
+</nav>
+
+
+
+<section class="banner">
+
+<h1>Hải Phòng 2N1Đ</h1>
+
+<p>Thành phố biển sôi động</p>
+
+</section>
+
+
+<div class="title">
+
+<h2>HÀ NỘI – HẢI PHÒNG – ĐỒ SƠN – BÃI BIỂN – PHỐ ẨM THỰC</h2>
+
+<p>Thời gian: 2 ngày 1 đêm</p>
+
+</div>
+<!-- INTRO + PRICE -->
+<div class="container">
+
+<div class="intro">
+<h3>Giới thiệu</h3>
+<p>
+Hải Phòng cách Hà Nội khoảng 120km, là thành phố biển nổi tiếng với bãi biển Đồ Sơn, ẩm thực phong phú và nhiều điểm vui chơi hấp dẫn.
+</p>
+
+<p>
+Đây là lựa chọn phù hợp cho chuyến đi thư giãn kết hợp khám phá văn hóa địa phương, Phù hợp với: Trẻ em & Gia đình, Chụp ảnh, Khám phá văn hoá, Gia đình vui vẻ, Tham quan
+
+</p>
+</div>
+
+<div class="price-box">
+<p>Bắt đầu từ</p>
+<h2 class="price">1.300.000 – 1.700.000 </h2>
+<p>VNĐ/người</p>
+</div>
+
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+
+    <div class="timeline-item">
+        <div class="day-card">
+            <h3>Ngày 1: HÀ NỘI – ĐỒ SƠN – TẮM BIỂN (ĂN TRƯA, TỐI)</h3>
+            <p><b>07:00 – 10:30:</b></p>
+<ul>
+		<li>Di chuyển từ Hà Nội đến Hải Phòng bằng xe khách/tàu hỏa/ô tô cá nhân.</li>
+<li>Hành trình thuận tiện, đường đẹp, đi qua các khu vực đồng bằng Bắc Bộ.</li>
+<li>Đến nơi, di chuyển về khu vực biển Đồ Sơn.</li>
+</ul>
+
+            <p><b>10:30 – 13:30:</b> </p>
+<ul>
+		<li>Nhận phòng khách sạn ven biển, nghỉ ngơi.</li>
+<li>Ăn trưa với các món hải sản tươi sống như tôm, cua, mực, cá biển.</li>
+<li>Thư giãn tại phòng hoặc khu vực gần biển.</li>
+</ul>
+            <p><b>15:30 – 18:00:</b></p>
+<ul>
+	<li>Tắm biển tại Đồ Sơn – bãi biển rộng, sóng nhẹ, phù hợp thư giãn.</li>
+<li>Dạo chơi ven biển, chụp ảnh hoàng hôn.</li>
+<li>Tham gia các hoạt động nhẹ như đi dạo, chơi thể thao trên bãi cát.</li>
+</ul>
+
+            <p><b>19:00 – 21:30:</b></p>
+<ul>
+	<li>Khám phá ẩm thực Hải Phòng: bánh đa cua, bún cá, hải sản nướng.</li>
+<li>Dạo phố, tận hưởng không khí sôi động của thành phố biển về đêm.</li>
+</ul>
+<div class="day-slider">
+<div class="day-track">
+<img src="https://mia.vn/media/uploads/blog-du-lich/kham-pha-bai-bien-do-son-diem-du-lich-hot-nhat-vinh-bac-bo-trong-mua-he-nay-4-1646796719.jpg">
+<img src="https://mia.vn/media/uploads/blog-du-lich/kham-pha-bai-bien-do-son-diem-du-lich-hot-nhat-vinh-bac-bo-trong-mua-he-nay-12-1646796755.jpg">
+<img src="https://mia.vn/media/uploads/blog-du-lich/kham-pha-bai-bien-do-son-diem-du-lich-hot-nhat-vinh-bac-bo-trong-mua-he-nay-6-1646796727.jpg">
+<img src="https://mia.vn/media/uploads/blog-du-lich/kham-pha-bai-bien-do-son-diem-du-lich-hot-nhat-vinh-bac-bo-trong-mua-he-nay-1-1646796702.jpg">
+<img src="https://mia.vn/media/uploads/blog-du-lich/kham-pha-bai-bien-do-son-diem-du-lich-hot-nhat-vinh-bac-bo-trong-mua-he-nay-9-1646796743.jpg">
+</div>
+</div>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="day-card">
+            <h3>Ngày 2: KHÁM PHÁ THÀNH PHỐ – HÀ NỘI (ĂN SÁNG)</h3>
+            <p><b>07:00 – 10:00:</b></p>
+<ul>
+	<li>Ăn sáng tại khách sạn hoặc quán địa phương.</li>
+<li>Tham quan trung tâm thành phố Hải Phòng.</li>
+<li>Mua đặc sản như bánh đậu xanh, chả mực, hải sản khô về làm quà.</li>
+</ul>
+
+            <p><b>10:30 – 13:30:</b></p>
+<ul>
+	<li>Trả phòng khách sạn.</li>
+<li>Di chuyển về Hà Nội, kết thúc hành trình.</li>
+</ul>
+<div class="day-slider">
+<div class="day-track">
+<img src="https://www.vietnamairlines.com/it/vi/plan-book/travel/travel-guide/do-son-hai-phong/_jcr_content/root/maincontent/container/container_911134791/container_1490556511/container_2051784589/image-10-1.coreimg.85.1600.png/1762157129478/tu-ha-noi-den-hai-phong-ban-co-the-di-tau-hoa.png">
+<img src="https://www.vietnamairlines.com/it/vi/plan-book/travel/travel-guide/do-son-hai-phong/_jcr_content/root/maincontent/container/container_911134791/container_1490556511/container_2051784589/image-10-6.coreimg.85.1600.jpeg/1762157096702/dinh-vua-bao-dai-do-son-la-dinh-thu-duy-nhat-cua-vua-chua-trieu-nguyen-tai-mien-bac.jpeg">
+<img src="https://www.vietnamairlines.com/it/vi/plan-book/travel/travel-guide/do-son-hai-phong/_jcr_content/root/maincontent/container/container_911134791/container_1490556511/container_2051784589/image-10-11.coreimg.85.1600.jpeg/1762157078457/banh-da-cua-mot-trong-nhung-mon-ngon-cua-hai-phong-ma-ban-nen-thu.jpeg">
+<img src="https://www.vietnamairlines.com/it/vi/plan-book/travel/travel-guide/dac-san-hai-phong/_jcr_content/root/maincontent/container/container_911134791/container_1490556511/container_2051784589/image-10-8.coreimg.85.1600.jpeg/1763424409103/banh-mi-cay-hai-phong.jpeg">
+<img src="https://www.vietnamairlines.com/it/vi/plan-book/travel/travel-guide/dac-san-hai-phong/_jcr_content/root/maincontent/container/container_911134791/container_1490556511/container_2051784589/image-10-11.coreimg.85.1600.png/1763424670169/cha-chia-ha-lung.png">
+</div>
+</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- NOTE -->
+<div class="note">
+    Lưu ý: Thời gian có thể thay đổi tùy điều kiện thời tiết và giao thông.
+
+</div>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer>
+  <div class="footer">
+
+    <div class="footer-col">
+      <h3 class="footer-logo">VietnamTravel</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Tạ Quang Bửu, Hà Nội</p>
+      <p><i class="fas fa-phone"></i> 0983 860 836</p>
+      <p class="footer-note">Chúc bạn có chuyến đi tuyệt vời ✈️</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p><i class="fas fa-envelope"></i> vietnamtravel2008@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> chanchuoisvat05@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> thatcongchua0211@gmail.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kết nối</h4>
+      <div class="social">
+        <p><i class="fab fa-facebook"></i> Facebook</p>
+        <p><i class="fab fa-instagram"></i> Instagram</p>
+        <p><i class="fab fa-tiktok"></i> TikTok</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    
+  </div>
+</footer>
+</body>

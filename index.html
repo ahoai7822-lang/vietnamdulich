@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<title>VietNamTravel</title>
+
+<style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+body{
+margin:0;
+font-family:'Montserrat', sans-serif;
+background:#F0F3FA;
+font-weight:400;
+}
+
+/* NAVBAR */
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#2C4A73;
+padding:18px 40px;
+gap:40px;
+z-index:999;
+}
+
+/* LOGO GRADIENT */
+.logo{
+font-size:28px;
+font-weight:bold;
+background:linear-gradient(45deg,#ffffff,#A7C7E7,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+padding:10px;
+}
+
+.menu a:hover{
+background:#5B7DB1;
+border-radius:5px;
+}
+
+/* DROPDOWN */
+.dropdown{
+position:relative;
+}
+
+.submenu{
+display:none;
+position:absolute;
+background:white;
+top:40px;
+list-style:none;
+padding:0;
+border-radius:8px;
+}
+
+.submenu li a{
+color:black;
+display:block;
+padding:10px 15px;
+}
+
+.dropdown:hover .submenu{
+display:block;
+}
+
+/* BANNER */
+.banner{
+height:600px;
+background:
+linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+url("https://www.wendywutours.com.au/resource/upload/2166/banner-best-time-to-visit-vietnam.jpg.webp");
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+margin-top:70px;
+}
+
+.banner h2{
+font-size:48px;
+}
+
+.slogan{
+font-size:20px;
+}
+
+/* SREACH */
+.search-box {
+    margin-top: 20px;
+    display: flex;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+     font-family: 'Montserrat';sans-serif;
+}
+
+.search-box input {
+    border: none;
+    padding: 12px 20px;
+    width: 250px;
+     font-family: 'Montserrat';sans-serif;
+}
+
+.search-box button {
+    background: #678D58;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+     font-family: 'Montserrat';
+}
+
+/* SLIDER */
+.slider{
+background:white;
+padding:40px 0;
+overflow:hidden;
+}
+
+.slider-track{
+display:flex;
+width:calc(250px * 12);
+animation:scroll 25s linear infinite;
+}
+
+.slide{
+width:250px;
+margin:0 15px;
+text-align:center;
+cursor:pointer;
+transition:.4s;
+}
+
+.slide:hover{
+transform:scale(1.05);
+}
+
+.slide img{
+width:100%;
+height:160px;
+border-radius:15px;
+object-fit:cover;
+box-shadow:0 6px 15px rgba(0,0,0,.2);
+}
+
+.slide p{
+margin-top:10px;
+font-weight:bold;
+color:#2C4A73;
+}
+
+@keyframes scroll{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* LIGHTBOX */
+.lightbox{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.lightbox img{
+max-width:80%;
+max-height:80%;
+border-radius:12px;
+box-shadow:0 0 30px rgba(0,0,0,.6);
+}
+
+.close{
+position:absolute;
+top:30px;
+right:50px;
+font-size:45px;
+color:white;
+cursor:pointer;
+}
+
+.places{
+padding:50px 80px;
+}
+
+.places h2{
+margin-bottom:25px;
+color:#2C4A73;
+}
+
+.place-container{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.places-section{
+    background: #eef3ff;
+    background: linear-gradient(135deg, #eef3ff, #dbeafe, fffff0);
+   color: #2C4A73;
+}
+.places-section{
+    background: linear-gradient(135deg, #eef3f2, #BFDBFE, #ffffff);
+    padding:40px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.card{
+position:relative;
+width:240px;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+cursor:pointer;
+transition:0.3s;
+background:white;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+
+/* CONTENT */
+.card-content{
+padding:15px;
+}
+
+.card-content h3{
+margin:5px 0;
+font-size:16px;
+}
+
+.card-content p{
+font-size:13px;
+color:#555;
+}
+
+/* TAG */
+.tag{
+position:absolute;
+top:10px;
+left:10px;
+background:#fff;
+padding:5px 10px;
+border-radius:10px;
+font-size:12px;
+font-weight:500;
+}
+
+/* HEART */
+.heart{
+position:absolute;
+top:10px;
+right:10px;
+background:white;
+width:35px;
+height:35px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.heart.active{
+color:red;
+}
+
+/* TEAM */
+.team {
+    background-color: var(--bg-section);
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.team h2 {
+    color: #2C4A73 /* màu xanh giống header */
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.member {
+    background: white;
+    padding: 15px;
+    border-radius: 18px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    width: 160px;
+    cursor: pointer;
+}
+
+.member:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.member img {
+    width: 100%;
+    height: 140px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 2px solid #e0e6f0;
+    transition: 0.3s;
+}
+
+.member img:hover {
+    transform: scale(1.05);
+}
+
+.member p {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2C4A73; /* CHỮ XANH */
+    transition: 0.3s;
+}
+
+.member:hover p {
+    color: #0ea5e9; /* hover đậm hơn */
+}
+
+/* ABOUT */
+.about-home {
+    text-align: center;
+    padding: 60px 20px;
+    line-height: 1.7;
+
+    /* background xịn xò */
+    background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+
+    /* bo nhẹ cho mềm */
+    border-radius: 20px;
+    margin: 40px 20px;
+}
+
+/* tiêu đề */
+.about-home h2 {
+    color: #2C4A73;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* nội dung */
+.about-home p {
+    color: #334155;
+    font-size: 15px;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* hover nhẹ cho vui (optional) */
+.about-home:hover {
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+
+/* FOOTER */
+footer {
+  background: #2C4A73;
+  color: #fff;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer h4 {
+  margin-bottom: 15px;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer i {
+  margin-right: 8px;
+  color: #38bdf8;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-style: italic;
+  color: #cbd5f5;
+}
+
+.social p {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social p:hover {
+  color: #38bdf8;
+  transform: translateX(5px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+<h1 class="logo">VietNamTravel</h1>
+
+<ul class="menu">
+<li><a href="index.html">Trang chủ</a></li>
+
+<li class="dropdown">
+<a href="#">Combo 3 ngày</a>
+<ul class="submenu">
+<li><a href="combo3-maichau.html">Mai Châu</a></li>
+<li><a href="combo3-mocchau.html">Mộc Châu</a></li>
+<li><a href="combo3-thiencam.html">Thiên Cầm</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">Combo 2 ngày</a>
+<ul class="submenu">
+<li><a href="combo2-tamdao.html">Tam Đảo</a></li>
+<li><a href="combo2-haiphong.html">Hải Phòng</a></li>
+<li><a href="combo2-ninhbinh.html">Ninh Bình</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">So sánh</a>
+<ul class="submenu">
+<li><a href="sosanh3n2d.html">So sánh 3N2D</a></li>
+<li><a href="sosanh2n1d.html">So sánh 2N1D</a></li>
+</ul>
+</li>
+
+<li><a href="members.html">Người sáng lập</a></li>
+<li><a href="about.html">Giới thiệu</a></li>
+
+</ul>
+</nav>
+
+
+<section class="banner">
+<h2>Khám phá Việt Nam theo cách của bạn</h2>
+<p class="slogan">
+Lên kế hoạch dễ dàng – Trải nghiệm trọn vẹn – Hành trình đáng nhớ
+</p>
+<div class="search-box">
+    <input type="text" placeholder="Bạn muốn đi đâu?" />
+    <button>Tìm kiếm</button>
+</div>
+</section>
+
+<section class="slider">
+<div class="slider-track">
+
+<div class="slide">
+<img src="https://i.pinimg.com/1200x/e1/e9/5c/e1e95c3f93cb31c9996f7aa57795770a.jpg" onclick="openLightbox(this.src)">
+<p>Mai Châu</p>
+</div>
+
+<div class="slide">
+<img src="https://i.pinimg.com/1200x/f1/b1/1c/f1b11c04a513f5d219bfc689d8eb6d65.jpg" onclick="openLightbox(this.src)">
+<p>Mộc Châu</p>
+</div>
+
+<div class="slide">
+<img src="https://seabirdhotel.vn/files/images/tin-tuc/hanh-trinh-3-ngay-2-dem-kham-pha-bien-thien-cam/bien-thien-cam-1.jpg" onclick="openLightbox(this.src)">
+<p>Thiên Cầm</p>
+</div>
+
+<div class="slide">
+<img src="https://vietsensetravel.com/nview/at_gioi-thieu-du-lich-vinh-phuc_67f128e1c320abcce29a964aa9985bf0.gif" onclick="openLightbox(this.src)">
+<p>Tam Đảo</p>
+</div>
+
+<div class="slide">
+<img src="https://cdn.tgdd.vn/Files/2021/07/05/1365815/kinh-nghiem-du-lich-hai-phong-tat-tan-tat-tu-a-z-202107051547061743.jpg" onclick="openLightbox(this.src)">
+<p>Hải Phòng</p>
+</div>
+
+<div class="slide">
+<img src="https://i.pinimg.com/1200x/e0/12/65/e01265f9116c51d9f2a0bddc628f5510.jpg" onclick="openLightbox(this.src)">
+<p>Ninh Bình</p>
+</div>
+
+<!-- lặp -->
+<div class="slide"><img src="https://i.pinimg.com/1200x/e1/e9/5c/e1e95c3f93cb31c9996f7aa57795770a.jpg" onclick="openLightbox(this.src)"><p>Mai Châu</p></div>
+</div>
+</section>
+
+
+
+<!-- SECTION: ĐỊA ĐIỂM NỔI BẬT -->
+<section class="places-section">
+
+<div style="text-align: center;"><h2>ĐỊA ĐIỂM THAM QUAN NỔI BẬT</h2></div>
+
+<div class="place-container">
+
+<!-- CARD -->
+
+<div class="card">
+    <img src="https://mtcs.1cdn.vn/thumbs/540x360/2022/04/17/media.moitruong.net.vn-2022-04-_xe3.png">
+    <div class="card-content">
+        <span class="tag">Mai Châu</span>
+        <h3>Thung lũng Mai Châu</h3>
+        <p>⭐ 4.7 • 12.000 đánh giá</p>
+    </div>
+    <div class="heart">♡</div>
+</div>
+
+<div class="card">
+    <img src="https://danviet.ex-cdn.com/files/f1/296231569849192448/2022/4/5/03c48c39087be125b86a-1649147996111-1649147996689129505686.jpg">
+    <div class="card-content">
+        <span class="tag">Mộc Châu</span>
+        <h3>Đồi chè Mộc Châu</h3>
+        <p>⭐ 4.8 • 9.500 đánh giá</p>
+    </div>
+    <div class="heart">♡</div>
+</div>
+
+<div class="card">
+    <img src="https://ik.imagekit.io/tvlk/blog/2022/10/kinh-nghiem-du-lich-thien-cam-5.jpg?tr=q-70,c-at_max,w-1000,h-600">
+    <div class="card-content">
+        <span class="tag">Thiên Cầm</span>
+        <h3>Biển Thiên Cầm</h3>
+        <p>⭐ 4.6 • 8.200 đánh giá</p>
+    </div>
+    <div class="heart">♡</div>
+</div>
+
+<div class="card">
+    <img src="https://nongthonvaphattrien.vn/uploads/images/2025/01/03/img-1098-1735867976.jpeg">
+    <div class="card-content">
+        <span class="tag">Tam Đảo</span>
+        <h3>Thị trấn Tam Đảo</h3>
+        <p>⭐ 4.7 • 11.000 đánh giá</p>
+    </div>
+    <div class="heart">♡</div>
+</div>
+
+<div class="card">
+    <img src="https://dragonoceandoson.vn/Data/Sites/1/News/397/z4512549724356_5dba08e09a0d796a0dcdf496790ec946.jpg">
+    <div class="card-content">
+        <span class="tag">Hải Phòng</span>
+        <h3>Biển Đồ Sơn</h3>
+        <p>⭐ 4.5 • 7.800 đánh giá</p>
+    </div>
+    <div class="heart">♡</div>
+</div>
+
+<div class="card">
+    <img src="https://ik.imagekit.io/tvlk/blog/2022/12/du-lich-trang-an-2.jpg?tr=q-70,c-at_max,w-1000,h-600">
+    <div class="card-content">
+        <span class="tag">Ninh Bình</span>
+        <h3>Tràng An</h3>
+        <p>⭐ 4.9 • 15.000 đánh giá</p>
+    </div>
+    <div class="heart">♡</div>
+</div>
+
+<div class="card">
+    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/1f/d8/be/caption.jpg?w=1200&h=-1&s=1">
+    <div class="card-content">
+        <span class="tag">Shanghai</span>
+        <h3>Disney Land</h3>
+        <p>⭐ 4.8 • 30.600 đánh giá</p>
+    </div>
+    <div class="heart">♡</div>
+</div>
+</div>
+</section>
+
+<script>
+document.querySelectorAll('.heart').forEach(btn=>{
+    btn.onclick = () => {
+        btn.classList.toggle('active');
+        btn.textContent = btn.classList.contains('active') ? '❤' : '♡';
+    }
+});
+</script>
+
+<!-- TEAM -->
+<section class="team">
+<h2 class="section-title">ĐỘI NGŨ SÁNG LẬP</h2>
+
+<div class="team-container">
+<div class="member"><img src="https://i.ibb.co/RTtSrdns/5-AB36-F57-2872-4-E29-AC5-A-4158359-D21-FB.png"><p>Nguyễn Bùi Hoài Anh</p></div>
+<div class="member"><img src="https://i.ibb.co/1FT4jtV/000003.jpg"><p>Đỗ Ngọc Diệp</p></div>
+<div class="member"><img src="https://i.ibb.co/tdC29gZ/Screenshot-2026-04-15-000509.png"><p>Nguyễn Minh Đức</p></div>
+<div class="member"><img src="https://i.ibb.co/mCP4fJp8/TUELAM-630.jpg"><p>Hoàng Tuệ Lâm</p></div>
+<div class="member"><img src="https://i.ibb.co/GvJSp2Ty/DSC07158.jpg"><p>Nguyễn Lê Hà Linh</p></div>
+<div class="member"><img src="https://i.ibb.co/JFRMVC4J/BD348-B9-D-92-D2-4-DA2-97-BE-8985-AD11-A98-E.jpg"><p>Đào Thủy Tiên</p></div>
+<div class="member"><img src="https://i.ibb.co/h1rRb4Lw/IMG-8545.jpg"><p>Trần Bảo Uyên</p></div>
+</div>
+</section>
+
+    <!-- ABOUT -->
+    <section class="about-home">
+        <h2 class="section-title">Về chúng tôi</h2>
+       <hr style="width: 50px; border: 1px solid #2ECC71; margin: 20px auto;">  <p><i>
+       "Du lịch không nhất thiết phải đắt đỏ, chỉ cần bạn có một người đồng hành thấu hiểu."</i> </p> 
+<p>
+<b>Vietnamtravel</b> ra đời từ chính mong muốn giúp các bạn trẻ và sinh viên dễ dàng chạm tay vào những vùng đất mới mà không phải đắn đo về tài chính. Chúng mình không chỉ bán các gói combo, chúng mình trao tặng bạn sự tiện lợi và những "deal" tiết kiệm nhất.
+Với giao diện thông minh giúp bạn so sánh nhanh chóng và thông tin minh bạch tuyệt đối, hành trình mơ ước của bạn giờ đây đã nằm ngay trong tầm tay. Đừng để thời gian trôi qua trong nuối tiếc, hãy cùng <b>Vietnamtravel</b> biến mỗi chuyến đi thành một chương rực rỡ trong cuốn nhật ký cuộc đời bạn!
+
+        </p>
+    </section>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer>
+  <div class="footer">
+
+    <div class="footer-col">
+      <h3 class="footer-logo">VietnamTravel</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Tạ Quang Bửu, Hà Nội</p>
+      <p><i class="fas fa-phone"></i> 0983 860 836</p>
+      <p class="footer-note">Chúc bạn có chuyến đi tuyệt vời ✈️</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p><i class="fas fa-envelope"></i> vietnamtravel2008@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> chanchuoisvat05@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> thatcongchua0211@gmail.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kết nối</h4>
+      <div class="social">
+        <p><i class="fab fa-facebook"></i> Facebook</p>
+        <p><i class="fab fa-instagram"></i> Instagram</p>
+        <p><i class="fab fa-tiktok"></i> TikTok</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 VietnamTravel. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+
+
+

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Thiên Cầm 3N2Đ</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root{
+--primary:#2C4A73;
+--secondary:#5B7DB1;
+font-family:'Montserrat', sans-serif;
+}
+
+body{
+margin:0;
+font-family:'Montserrat', sans-serif;
+
+background:
+linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),
+url("https://www.indochinavoyages.com/wp-content/uploads/2020/01/ky-co-beach-quy-nhon.jpg");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:40px;
+background:var(--primary);
+padding:18px;
+position:sticky;
+top:0;
+z-index:999;
+}
+
+.logo{
+font-size:26px;
+font-weight:600;
+background:linear-gradient(45deg,#ffffff,#a8c6ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.menu{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.menu li{
+position:relative;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+padding:10px;
+font-weight:500;
+}
+
+.menu a:hover{
+background:var(--secondary);
+border-radius:6px;
+}
+
+/* DROPDOWN */
+.submenu{
+display:none;
+position:absolute;
+background:var(--primary);
+list-style:none;
+padding:0;
+top:40px;
+border-radius:6px;
+}
+
+.submenu li a{
+display:block;
+padding:10px 18px;
+white-space:nowrap;
+color:white;
+}
+
+.dropdown:hover .submenu{
+display:block;
+}
+
+/* BANNER */
+.banner{
+height:320px;
+background:
+linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+url("https://www.indochinavoyages.com/wp-content/uploads/2020/01/ky-co-beach-quy-nhon.jpg");
+
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.banner h1{
+font-size:42px;
+}
+
+.banner p{
+font-size:18px;
+font-style:italic;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+margin:35px;
+}
+
+/* CONTAINER */
+.container{
+display:flex;
+width:80%;
+margin:auto;
+gap:30px;
+align-items:flex-start;
+margin-bottom:80px;
+}
+
+/* INTRO CARD */
+.intro{
+flex:2;
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+/* PRICE BOX */
+.price-box{
+flex:1;
+padding:25px;
+border-radius:16px;
+background:white;
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+position:sticky;
+top:30px;
+}
+
+.price{
+color:#ff5a00;
+font-size:28px;
+font-weight:bold;
+}
+
+/* TIMELINE */
+.timeline{
+position:relative;
+width:75%;
+margin:auto;
+padding-left:50px;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:20px;
+width:4px;
+height:100%;
+background:var(--primary);
+}
+
+.timeline-item{
+position:relative;
+margin-bottom:50px;
+}
+
+.timeline-item::before{
+content:"";
+position:absolute;
+left:-30px;
+top:20px;
+width:18px;
+height:18px;
+background:var(--primary);
+border-radius:50%;
+transition:.3s;
+}
+
+.timeline-item:hover::before{
+background:#6EC6FF;
+box-shadow:0 0 10px #6EC6FF;
+transform:scale(1.3);
+}
+
+/* DAY CARD */
+.day-card{
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.day-card h3{
+color:var(--primary);
+}
+
+
+/* SLIDER INLINE (GIỮ NGAY TRONG CARD) */
+.day-img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.day-slider{
+margin-top:18px;
+overflow:hidden;
+}
+
+.day-track{
+display:flex;
+gap:18px;
+width:max-content;
+animation:scrollDay 25s linear infinite;
+}
+
+.day-track img{
+width:240px;
+height:150px;
+object-fit:cover;
+border-radius:14px;
+box-shadow:0 6px 16px rgba(0,0,0,.2);
+transition:.4s;
+}
+
+.day-track img:hover{
+transform:scale(1.08);
+}
+
+@keyframes scrollDay{
+0%{transform:translateX(0);} 
+100%{transform:translateX(-50%);} 
+}
+
+
+/* NOTE */
+.note{
+background:#eef3ff;
+padding:20px;
+margin:40px auto;
+border-radius:14px;
+text-align:center;
+width:70%;
+}
+
+/* FOOTER */
+footer {
+  background: #2C4A73;
+  color: #fff;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-logo {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer h4 {
+  margin-bottom: 15px;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer i {
+  margin-right: 8px;
+  color: #38bdf8;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-style: italic;
+  color: #cbd5f5;
+}
+
+.social p {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.social p:hover {
+  color: #38bdf8;
+  transform: translateX(5px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<h1 class="logo">VietNamTravel</h1>
+
+<ul class="menu">
+<li><a href="index.html">Trang chủ</a></li>
+
+<li class="dropdown">
+<a href="#">Combo 3 ngày</a>
+<ul class="submenu">
+<li><a href="combo3-maichau.html">Mai Châu</a></li>
+<li><a href="combo3-mocchau.html">Mộc Châu</a></li>
+<li><a href="combo3-thiencam.html">Thiên Cầm</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">Combo 2 ngày</a>
+<ul class="submenu">
+<li><a href="combo2-tamdao.html">Tam Đảo</a></li>
+<li><a href="combo2-haiphong.html">Hải Phòng</a></li>
+<li><a href="combo2-ninhbinh.html">Ninh Bình</a></li>
+</ul>
+</li>
+
+<li class="dropdown">
+<a href="#">So sánh</a>
+<ul class="submenu">
+<li><a href="sosanh3n2d.html">So sánh 3N2D</a></li>
+<li><a href="sosanh2n1d.html">So sánh 2N1D</a></li>
+</ul>
+</li>
+
+<li><a href="members.html">Người sáng lập</a></li>
+<li><a href="about.html">Giới thiệu</a></li>
+
+</ul>
+</nav>
+
+
+<!-- BANNER -->
+<section class="banner">
+    <h1>Thiên Cầm 3N2Đ</h1>
+    <p>Kỳ nghỉ biển thư giãn, yên bình</p>
+</section>
+
+<!-- TITLE -->
+<div class="title">
+    <h2>HÀ NỘI – THIÊN CẦM – BIỂN – NÚI THIÊN CẦM</h2>
+    <p>Thời gian: 3 ngày 2 đêm</p>
+</div>
+
+<!-- INTRO + PRICE -->
+<div class="container">
+
+<div class="intro">
+<h3>Giới thiệu</h3>
+<p>
+Thiên Cầm là bãi biển nổi tiếng với làn nước trong xanh, bãi cát dài mịn và không khí yên bình.
+Đây là điểm đến lý tưởng cho những ai muốn tránh xa sự ồn ào của thành phố.
+</p>
+
+<p>
+Du khách có thể trải nghiệm tắm biển, thưởng thức hải sản tươi sống và leo núi ngắm toàn cảnh biển từ trên cao.
+</p>
+</div>
+
+<div class="price-box">
+<p>Bắt đầu từ</p>
+<h2 class="price">2.000.000 – 2.500.000 </h2>
+<p>VNĐ/người</p>
+</div>
+
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="day-card">
+<h3>Ngày 1: Hà Nội – Biển Thiên Cầm</h3>
+
+
+<p><b>06:00:</b> Khởi hành</p>
+<p><b>12:00:</b> Đến nơi</p>
+<p><b>15:30 – 18:00:</b> Hoạt động</p>
+
+<p><b> Hoạt động chi tiết:</b> </p>
+<ul>
+<li><b>Di chuyển Hà Nội – Thiên Cầm:</b> Có thể đi xe khách hoặc xe giường nằm, hành trình dài nhưng thuận tiện.</li>
+			<li><b>Nhận phòng khách sạn:</b> Nghỉ ngơi sau chuyến đi.</li>
+			<li><b>Tắm biển Thiên Cầm: </b>Nước biển trong, sóng nhẹ, phù hợp thư giãn. Có thể dạo bộ trên bãi cát dài, chụp ảnh hoàng hôn.</li>
+			<li><b>Buổi tối:</b> Ăn hải sản tươi như mực, tôm, cá.</li>
+            
+</ul>
+<div class="day-slider">
+<div class="day-track">
+<img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQdzcicu01r99HyCksErzAi2_QhqfGd0bHShBTEqamp_MwXrT354BSHHQGILCAYlOOOrP2KoSWh088x15KVBxDwzmw&s=19">
+<img src="https://bizweb.dktcdn.net/100/467/540/articles/z3790641788200-78c7fa61ab051ef172a0057a5c6678f7.jpg?v=1680840638773">
+<img src="https://ak-d.tripcdn.com/images/1ik0212000nkc391aFF69_W_1280_853_R5.webp?proc=watermark/image_trip1,l_ne,x_16,y_16,w_67,h_16;digimark/t_image,logo_tripbinary;ignoredefaultwm,1A8F">
+<img src="https://statics.vinpearl.com/vietnamese-seafood-01_1687796866.jpg">
+</div>
+</div>
+ 
+
+</div>
+</div>
+
+    <div class="timeline-item">
+        <div class="day-card">
+                        <h3>Ngày 2: Biển – Núi Thiên Cầm</h3>
+            <p><b>05:30 – 07:00:</b> Ngắm bình minh</p>
+            <p><b>Buổi chiều</b><p>
+            <p><b>15:30:</b> Khởi hành</p>
+			<p><b>16:00: </b>Đến Núi Thiên Cầm</p>
+			<p><b>17:30:</b> Kết thúc<p>
+
+        	<p><b> Hoạt động chi tiết:</b> </p>
+<ul>
+            <li><b>Ngắm bình minh và tắm biển sáng: </b> Không khí trong lành, biển yên tĩnh, thích hợp thư giãn và chụp ảnh.
+</li>
+			<li><b>Nghỉ ngơi buổi trưa: </b> Tránh nắng, thư giãn tại khách sạn.</li>
+			<li><b>Leo núi Thiên Cầm:  </b>Từ trên cao có thể ngắm toàn cảnh bãi biển, cảm nhận vẻ đẹp hoang sơ và yên bình.</li>
+			<li><b>Buổi tối:</b> Tổ chức hoạt động nhóm, trò chuyện, thư giãn.</li>
+            </ul>
+<div class="day-slider">
+<div class="day-track">
+<img src="https://chosaigon24h.vn/upload/images/binh-minh-bien-vung-tau.jpg">
+<img src="https://thienha68.com/wp-content/uploads/2024/08/bien-thien-cam-ha-tinh-1.jpg">
+<img src="https://viettrekking.vn/wp-content/uploads/2019/05/10-dinh-nui-cao-nhat-viet-nam.jpg">
+<img src="https://tourphanthiet.com.vn/wp-content/uploads/2023/02/go-and-share-du-lich-cu-lao-cau-8-1024x610-1.webp">
+</div>
+</div>
+        </div>
+    </div>
+
+<div class="timeline-item">
+        <div class="day-card">
+                <h3>Ngày 3: Thư giãn – Hà Nội</h3>
+       <p><b>07:00 – 09:00:</b> Hoạt động tự do</p>
+            <p><b>10:00:</b> Rời Thiên Cầm</p>
+            <p><b>16:00:</b> Về Hà Nội</p>
+			<p><b> Hoạt động chi tiết:</b> </p>
+  <ul>
+            <li>Tắm biển nhẹ, đi dạo.</li>
+            <li>Mua hải sản làm quà.</li>
+            <li>Kết thúc hành trình.</li>
+          
+            </ul>
+<div class="day-slider">
+<div class="day-track">
+<img src="https://cdn.tgdd.vn/Files/2023/04/06/1523400/ban-nen-tam-bien-buoi-sang-vi-5-loi-ich-tuyet-voi-nay-khong-phai-ai-cung-biet-202304060827048397.jpg">
+<img src="https://unicustomsconsulting.com/wp-content/uploads/2025/09/Vietnam-Seafood_2025-09-16.jpg">
+<img src="https://cdn.open-pr.com/U/4/U406501843_g.jpg">
+</div>
+</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- NOTE -->
+<div class="note">
+     ⚠️ Lưu ý: Lịch trình có thể thay đổi tùy điều kiện thực tế.
+
+</div>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<footer>
+  <div class="footer">
+
+    <div class="footer-col">
+      <h3 class="footer-logo">VietnamTravel</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Tạ Quang Bửu, Hà Nội</p>
+      <p><i class="fas fa-phone"></i> 0983 860 836</p>
+      <p class="footer-note">Chúc bạn có chuyến đi tuyệt vời ✈️</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <p><i class="fas fa-envelope"></i> vietnamtravel2008@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> chanchuoisvat05@gmail.com</p>
+      <p><i class="fas fa-envelope"></i> thatcongchua0211@gmail.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kết nối</h4>
+      <div class="social">
+        <p><i class="fab fa-facebook"></i> Facebook</p>
+        <p><i class="fab fa-instagram"></i> Instagram</p>
+        <p><i class="fab fa-tiktok"></i> TikTok</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    
+  </div>
+</footer>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
